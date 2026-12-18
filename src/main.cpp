@@ -55,7 +55,7 @@ int main()
 			}
 		}
 		camera.Update(deltaTime);
-		renderer.Render(window, camera);
+		renderer.Render(window, &camera);
 
 		Uint64 end = SDL_GetTicks();
 		deltaTime = (float)(end - start) / 1000.0f;

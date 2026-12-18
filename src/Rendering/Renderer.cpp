@@ -99,7 +99,7 @@ void Renderer::TestTriangle()
 	glEnableVertexAttribArray(2);
 }
 
-void Renderer::Render(SDL_Window *window, Camera camera)
+void Renderer::Render(SDL_Window *window, Camera* camera)
 {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -112,13 +112,13 @@ void Renderer::Render(SDL_Window *window, Camera camera)
 	model = glm::rotate(model, glm::radians((float)ticks * 0.1f), glm::vec3(1.0f, 1.0f, 0.0f));
 
 	// first person
-	glm::mat4 view = camera.GetViewMatrix();
+	glm::mat4 view = camera->GetViewMatrix();
 
 	int width;
 	int height;
 	SDL_GetWindowSize(window, &width, &height);
 
-	glm::mat4 projection = glm::perspective(glm::radians(camera.GetFOV()), (float)width/(float)height, camera.GetNearPlane(), camera.GetFarPlane());
+	glm::mat4 projection = glm::perspective(glm::radians(camera->GetFOV()), (float)width/(float)height, camera->GetNearPlane(), camera->GetFarPlane());
 
 	defaultShader.Use();
 	defaultShader.SetInt("texture1", 0);

@@ -20,7 +20,7 @@ class Renderer
 public:
 	void Setup();
 
-	void Render(SDL_Window *window, Camera camera);
+	void Render(SDL_Window *window, Camera *camera);
 
 	void TestTriangle();
 };
