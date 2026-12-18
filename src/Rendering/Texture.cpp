@@ -3,6 +3,12 @@
 Texture::Texture(const char *texturePath, TextureFiltering textureFiltering, TextureWrapping wrapMode,glm::vec4 borderColor)
 {
 	SDL_Surface *data = SDL_LoadJPG(texturePath);
+	if (!data->pixels)
+	{
+		// maybe to a fallback texture here
+		SDL_LogError(0, "Failed to load pixels");
+		return;
+	}
 
 	glGenTextures(1, &_textureID);
 	glBindTexture(GL_TEXTURE_2D, _textureID);
@@ -15,20 +21,15 @@ Texture::Texture(const char *texturePath, TextureFiltering textureFiltering, Tex
 		float col[] = {borderColor.r, borderColor.g, borderColor.b, borderColor.a};
 		glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, col);
 	}
-	if (!data->pixels)
-	{
-		SDL_LogError(0, "Failed to load pixels");
-	}
-	else
-	{
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, data->w, data->h, 0, GL_RGB, GL_UNSIGNED_BYTE, data->pixels);
-		glGenerateMipmap(GL_TEXTURE_2D);
-	}
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, data->w, data->h, 0, GL_RGB, GL_UNSIGNED_BYTE, data->pixels);
+	glGenerateMipmap(GL_TEXTURE_2D);
+
 	SDL_DestroySurface(data);
 }
 
-void Texture::Use()
+void Texture::Use(unsigned int textureIndex)
 {
-	glActiveTexture(GL_TEXTURE0);
+	glActiveTexture(GL_TEXTURE0 + textureIndex);
 	glBindTexture(GL_TEXTURE_2D, _textureID);
 }

@@ -12,6 +12,9 @@ int main()
 	SDL_Window *window = SDL_CreateWindow("Window", 1280, 720, SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL);
 	SDL_GLContext sdlGlContext = SDL_GL_CreateContext(window);
 
+	// this is optional and required, when dealing with multiple windows
+	SDL_GL_MakeCurrent(window, sdlGlContext);
+
 	bool running = true;
 
 	if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress))
@@ -21,12 +24,17 @@ int main()
 	}
 
 	Renderer renderer = Renderer();
+	Camera camera = Camera();
 
 	renderer.Setup();
 	renderer.TestTriangle();
 
+	float time = 0.0f;
+	float deltaTime = 0.0f;
+
 	while (running)
 	{
+		Uint64 start = SDL_GetTicks();
 		SDL_Event event;
 		while (SDL_PollEvent(&event))
 		{
@@ -46,8 +54,12 @@ int main()
 					break;
 			}
 		}
+		camera.Update(deltaTime);
+		renderer.Render(window, camera);
 
-		renderer.Render(window);
+		Uint64 end = SDL_GetTicks();
+		deltaTime = (float)(end - start) / 1000.0f;
+		time += deltaTime;
 	}
 
 	SDL_GL_DestroyContext(sdlGlContext);

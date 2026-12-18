@@ -2,6 +2,7 @@
 #include <SDL3/SDL.h>
 #include <glad/glad.h>
 
+#include "Camera.h"
 #include "Shader.h"
 #include "Texture.h"
 
@@ -11,8 +12,6 @@ class Renderer
 	GLuint vertexBufferObject = 0;
 	GLuint elementBufferObject = 0;
 
-	GLuint textureObject = 0;
-
 	int nElementsInBuffer = 0;
 
 	Shader defaultShader;
@@ -20,6 +19,8 @@ class Renderer
 
 public:
 	void Setup();
-	void Render(SDL_Window *window);
+
+	void Render(SDL_Window *window, Camera camera);
+
 	void TestTriangle();
 };

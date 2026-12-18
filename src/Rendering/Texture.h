@@ -57,7 +57,7 @@ private:
 public:
 	Texture() = default;
 	Texture(const char *texturePath, TextureFiltering textureFiltering = BILINEAR, TextureWrapping wrapMode = REPEAT, glm::vec4 borderColor = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
-	void Use();
+	void Use(unsigned int textureIndex);
 
 	int GetWidth() const {return _width;}
 	int GetHeight() const {return _height;}
