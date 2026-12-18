@@ -13,9 +13,9 @@ void Renderer::Setup()
 	glGenVertexArrays(1, &vertexArrayObject);
 	glGenBuffers(1, &vertexBufferObject);
 	glGenBuffers(1, &elementBufferObject);
-	defaultShader = Shader("D:/OtherProjects/SDLOpenGL/src/shaders/vertexShader.glsl",
-		"D:/OtherProjects/SDLOpenGL/src/shaders/fragmentShader.glsl");
-	defaultTexture = Texture("D:/OtherProjects/SDLOpenGL/Assets/container.jpg");
+	defaultShader = Shader("D:/OtherProjects/BachelorClippingCPUvsGPU/src/shaders/vertexShader.glsl",
+		"D:/OtherProjects/BachelorClippingCPUvsGPU/src/shaders/fragmentShader.glsl");
+	defaultTexture = Texture("D:/OtherProjects/BachelorClippingCPUvsGPU/Assets/container.jpg");
 }
 
 void Renderer::TestTriangle()

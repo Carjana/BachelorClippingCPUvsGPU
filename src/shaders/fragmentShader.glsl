@@ -9,6 +9,5 @@ uniform sampler2D texture1;
 
 void main()
 {
-
     FracColor = texture(texture1, texCoord);
 }
