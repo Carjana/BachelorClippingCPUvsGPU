@@ -15,13 +15,13 @@ public:
 	Shader(const char* vertexShaderPath, const char* fragmentShaderPath);
 	Shader() = default;
 
-	void Use();
-	void SetBool(const char* name, bool value);
-	void SetFloat(const char* name, float value);
-	void SetInt(const char* name, int value);
-	void SetVec3(const char* name, glm::vec3 value);
-	void SetVec4(const char* name, glm::vec4 value);
-	void SetMat4(const char *name, glm::mat4 value);
+	void Use() const;
+	void SetBool(const char* name, bool value) const;
+	void SetFloat(const char* name, float value) const;
+	void SetInt(const char* name, int value) const;
+	void SetVec3(const char* name, glm::vec3 value) const;
+	void SetVec4(const char* name, glm::vec4 value) const;
+	void SetMat4(const char *name, glm::mat4 value) const;
 
 	bool ChkShaderCompile(GLuint shader)
 	{

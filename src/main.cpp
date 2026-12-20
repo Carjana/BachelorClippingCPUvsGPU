@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <SDL3/SDL.h>
 #include <glad/glad.h>
 
@@ -30,7 +31,7 @@ int main()
 	renderer.TestTriangle();
 
 	float time = 0.0f;
-	float deltaTime = 0.0f;
+	double deltaTime = 0.0f;
 
 	while (running)
 	{
@@ -54,12 +55,13 @@ int main()
 					break;
 			}
 		}
-		camera.Update(deltaTime);
+		camera.Update((float)deltaTime);
 		renderer.Render(window, &camera);
 
 		Uint64 end = SDL_GetTicks();
-		deltaTime = (float)(end - start) / 1000.0f;
+		deltaTime = (end - start) / 1000.0f;
 		time += deltaTime;
+		SDL_SetWindowTitle(window, std::string("FPS: " + std::to_string(1.0f / deltaTime)).c_str());
 	}
 
 	SDL_GL_DestroyContext(sdlGlContext);

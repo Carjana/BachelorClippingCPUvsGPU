@@ -1,21 +1,12 @@
 #pragma once
 #include <SDL3/SDL.h>
-#include <glad/glad.h>
 
 #include "Camera.h"
-#include "Shader.h"
-#include "Texture.h"
+#include "ObjectAbstractions/Object.h"
 
 class Renderer
 {
-	GLuint vertexArrayObject = 0;
-	GLuint vertexBufferObject = 0;
-	GLuint elementBufferObject = 0;
-
-	int nElementsInBuffer = 0;
-
-	Shader defaultShader;
-	Texture defaultTexture;
+	Object testObject;
 
 public:
 	void Setup();
