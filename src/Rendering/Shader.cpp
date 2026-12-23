@@ -1,4 +1,8 @@
 #include "Rendering/Shader.h"
+#include "SDL3/SDL_iostream.h"
+
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 Shader::Shader(const char *vertexShaderPath, const char *fragmentShaderPath)
 {

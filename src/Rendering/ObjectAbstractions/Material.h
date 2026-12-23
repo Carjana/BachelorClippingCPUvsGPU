@@ -12,6 +12,8 @@ struct Material
 	Texture *ModelTextures[NMAX_TEXTURES] = {};
 	int NTextures = 0;
 
+	Material() = default;
+
 	Material(Shader* shader, Texture** textures, int nTextures)
 	{
 		ModelShader = shader;

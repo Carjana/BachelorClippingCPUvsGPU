@@ -2,11 +2,11 @@
 #include <SDL3/SDL.h>
 
 #include "Camera.h"
-#include "ObjectAbstractions/Object.h"
+#include "Rendering/Scene.h"
 
 class Renderer
 {
-	Object testObject;
+	Scene activeScene;
 
 public:
 	void Setup();

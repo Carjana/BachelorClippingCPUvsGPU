@@ -2,11 +2,7 @@
 
 #include <glad/glad.h>
 #include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
-
 #include "SDL3/SDL_log.h"
-#include "SDL3/SDL_iostream.h"
 
 class Shader
 {

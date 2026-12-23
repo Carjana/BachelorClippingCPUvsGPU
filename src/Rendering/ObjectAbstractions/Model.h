@@ -2,12 +2,13 @@
 
 #include "Material.h"
 #include "Mesh.h"
-#include "Rendering/Shader.h"
 
 struct Model
 {
 	Mesh *ModelMesh = nullptr;
 	Material *ModelMaterial = nullptr;
+
+	Model() = default;
 
 	Model(Mesh *modelMesh, Material *material)
 	{

@@ -1,6 +1,6 @@
 #include "Rendering/Renderer.h"
-
-#include <Helper/MatrixHelper.h>
+#include "glm/gtc/matrix_transform.hpp"
+#include "glm/glm.hpp"
 
 void Renderer::Setup()
 {
@@ -8,23 +8,13 @@ void Renderer::Setup()
 	glClearColor(0.1f, 0.0f, 0.0f, 1.0f);
 	glEnable(GL_DEPTH_TEST);
 
-	SDL_GL_SetSwapInterval(1);
+	SDL_GL_SetSwapInterval(0);
 }
 
 void Renderer::TestTriangle()
 {
-	Mesh *mesh = new Mesh();
-	Texture *firstTexture = new Texture("D:/OtherProjects/BachelorClippingCPUvsGPU/Assets/container.jpg");
-	Texture *secondTexture = new Texture("D:/OtherProjects/BachelorClippingCPUvsGPU/Assets/container2.jpg");
-	Texture *textures[2] = {firstTexture, secondTexture};
-
-	Shader* shader = new Shader("D:/OtherProjects/BachelorClippingCPUvsGPU/src/shaders/vertexShader.glsl",
-		"D:/OtherProjects/BachelorClippingCPUvsGPU/src/shaders/fragmentShader.glsl");
-
-	Material* material = new Material(shader, textures, 2);
-
-	Model *model = new Model(mesh, material);
-	testObject = Object(model, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 1.0f, 1.0f));
+	activeScene = Scene();
+	activeScene.GenerateScene();
 }
 
 void Renderer::Render(SDL_Window *window, Camera* camera)
@@ -44,11 +34,21 @@ void Renderer::Render(SDL_Window *window, Camera* camera)
 
 	glm::mat4 projection = glm::perspective(glm::radians(camera->GetFOV()), (float)width/(float)height, camera->GetNearPlane(), camera->GetFarPlane());
 
-	testObject.Draw(&view, &projection);
+	for (int i = 0; i < activeScene.NObjects; ++i)
+	{
+		AxisAlignedBoundingBox aabb = activeScene.Objects[i].GetBoundingBox();
+		//bool isPointInsideFrustum = camera->GetFrustum((float)width/(float)height).IsInsideFrustum(activeScene.Objects[i].Position);
+		// TODO: rotation is not considered!
+		bool isBoxInsideFrustum = camera->GetFrustum((float)width/(float)height).IsBoxInFrustum(aabb.Center, aabb.HalfExtents);
+		if (!isBoxInsideFrustum)
+			continue;
+		//SDL_Log("IsPoint in frustum: %s Is Box in frustum: %s", (isPointInsideFrustum) ? "true" : "false", (isBoxInsideFrustum) ? "true" : "false");
+		activeScene.Objects[i].Draw(&view, &projection);
+	}
 
 
 	if (!SDL_GL_SwapWindow(window))
 	{
-		printf("SwapWindow failed! %s\n", SDL_GetError());
+		SDL_LogError(0, "SwapWindow failed! %s\n", SDL_GetError());
 	}
 }

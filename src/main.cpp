@@ -20,7 +20,7 @@ int main()
 
 	if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress))
 	{
-		printf("Glad failed to initialize!\n");
+		SDL_LogError(0, "Glad failed to initialize!");
 		return -1;
 	}
 
@@ -61,7 +61,9 @@ int main()
 		Uint64 end = SDL_GetTicks();
 		deltaTime = (end - start) / 1000.0f;
 		time += deltaTime;
-		SDL_SetWindowTitle(window, std::string("FPS: " + std::to_string(1.0f / deltaTime)).c_str());
+		char title[256] = {};
+		SDL_snprintf(title, sizeof(title) / sizeof(title[0]), "FPS: %.2f", 1.0f / deltaTime);
+		SDL_SetWindowTitle(window, title);
 	}
 
 	SDL_GL_DestroyContext(sdlGlContext);

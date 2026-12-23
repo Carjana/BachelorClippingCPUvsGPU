@@ -1,5 +1,6 @@
 #pragma once
 #include <glm/glm.hpp>
+#include "Rendering/Frustum.h"
 
 class Camera
 {
@@ -9,6 +10,10 @@ public:
 	float GetFOV() const {return _fov;}
 	float GetNearPlane() const {return _nearPlane;}
 	float GetFarPlane() const {return _farPlane;}
+	Frustum GetFrustum(float aspectRatio);
+	glm::vec3 GetRight();
+	glm::vec3 GetForward();
+	glm::vec3 GetUp();
 private:
 	glm::vec3 _position = glm::vec3(0.0f, 0.0f, 0.0f);
 	glm::vec3 _forward = glm::vec3(0.0f, 0.0f, -1.0f);
